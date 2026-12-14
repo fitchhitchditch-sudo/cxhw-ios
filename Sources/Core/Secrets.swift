@@ -1,0 +1,21 @@
+import Foundation
+
+enum Secrets {
+    private static let mask: [UInt8] = Array("cxhw#2026$lzu@helper".utf8)
+    private static let d: [UInt8] = [
+        0x1B, 0x23, 0x10, 0x6F, 0x8F, 0xC0, 0xEC, 0x5D,
+        0x63, 0x1A, 0x27, 0xEF, 0x8A, 0xC8, 0x4D, 0x67,
+        0x03, 0xC9, 0xF2, 0x80, 0xEA, 0x58, 0x35, 0x1D,
+        0xC6, 0xAD, 0xC5, 0xA5, 0x17, 0x7A, 0x6F, 0xCD,
+        0xE7, 0xF1, 0xFE
+    ]
+
+    static func llmKey() -> String {
+        var raw = [UInt8](repeating: 0, count: d.count)
+        for i in 0..<d.count {
+            let mix = UInt8((i * 37 + 11) & 0xFF)
+            raw[i] = d[i] ^ mask[i % mask.count] ^ mix
+        }
+        return String(bytes: raw, encoding: .utf8) ?? ""
+    }
+}
