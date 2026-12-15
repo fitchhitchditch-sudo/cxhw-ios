@@ -150,7 +150,7 @@ enum CalendarSyncer {
                     prefs.calendarTitle = targetCal.title
                 }
             } else {
-                res.error = "没有可写日历权限"
+                res.message = "没有可写日历权限"
             }
         }
 
@@ -279,7 +279,7 @@ enum CalendarSyncer {
         let key = "manual:\(deadlineMs):\(abs(trimmedName.hashValue))"
 
         var eventId = ""
-        if prefs.writeCalendar && (await requestAccess()),
+        if prefs.writeCalendar, await requestAccess(),
            let cal = getOrCreateWritableCalendar(preferredId: prefs.calendarIdentifier) {
             let ev = EKEvent(eventStore: sharedStore)
             ev.calendar = cal

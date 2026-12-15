@@ -41,12 +41,12 @@ workflows:
             echo "ERROR: Built .app not found at $APP_PATH"
             exit 1
           fi
-          mkdir -p "$CM_BUILD_DIR/ipa-full/Payload" "$CM_BUILD_DIR/ipa-compat/Payload" out
+          mkdir -p "$CM_BUILD_DIR/ipa-full/Payload" "$CM_BUILD_DIR/ipa-compat/Payload" "$CM_BUILD_DIR/out"
           cp -R "$APP_PATH" "$CM_BUILD_DIR/ipa-full/Payload/CxhwApp.app"
           cp -R "$APP_PATH" "$CM_BUILD_DIR/ipa-compat/Payload/CxhwApp.app"
           rm -rf "$CM_BUILD_DIR/ipa-compat/Payload/CxhwApp.app/PlugIns"
-          (cd "$CM_BUILD_DIR/ipa-full" && zip -qry "$CM_BUILD_DIR/out/学习通作业助手-iOS-v2.16.0.ipa" Payload)
-          (cd "$CM_BUILD_DIR/ipa-compat" && zip -qry "$CM_BUILD_DIR/out/学习通作业助手-iOS-v2.16.0-无小组件兼容版.ipa" Payload)
+          (cd "$CM_BUILD_DIR/ipa-full" && zip -qry "$CM_BUILD_DIR/out/CxhwApp-iOS-v2.16.0.ipa" Payload)
+          (cd "$CM_BUILD_DIR/ipa-compat" && zip -qry "$CM_BUILD_DIR/out/CxhwApp-iOS-v2.16.0-NoWidget.ipa" Payload)
           ls -lh "$CM_BUILD_DIR/out"
     artifacts:
       - out/*.ipa

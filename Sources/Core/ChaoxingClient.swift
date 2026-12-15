@@ -111,7 +111,7 @@ final class ChaoxingClient {
                 a.classId = stringVal(it["classid"])
                 a.workId = stringVal(it["taskrefid"])
                 if a.workId.isEmpty { a.workId = stringVal(it["id"]) }
-                a.cover = normalizeCoverURL(stringVal(it["coursecover"]))
+                a.cover = Self.normalizeCoverURL(stringVal(it["coursecover"]))
                 a.startMs = numVal(it["taskopentime"])
                 a.deadlineMs = numVal(it["taskendtime"])
                 let st = (it["status"] as? Int) ?? Int("\(it["status"] ?? 0)") ?? 0
